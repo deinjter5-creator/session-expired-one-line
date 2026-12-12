@@ -9,7 +9,8 @@ const line =
   "Your session expired mid-sentence and took your unsaved work with it. " +
   "Please log in again; the blank form has no memory of you.";
 
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+// An empty MAKEFUN_OUTPUT_DIR counts as unset, not as the current directory.
+const out = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "entry.txt"), line + "\n", "utf8");
 console.log(`session-expired: entry.txt written (${line.length} characters)`);
